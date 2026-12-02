@@ -26,4 +26,13 @@ bun run lint && bun run check
 - `src/e2e/`: Playwright browser tests
 - `docs/DESIGN.md`: wireframes, rationale and sources · `docs/mockups/`: screenshots
 
-Deploy: `adapter-auto` detects Vercel, Netlify or Cloudflare automatically.
+## Deploy
+
+The site builds to a standalone Node server with `@sveltejs/adapter-node`:
+
+```sh
+bun run build
+bun run start      # serves build/ on $PORT (default 3000)
+```
+
+`railpack.json` configures [Railpack](https://railpack.com) to build a container image: it installs with Bun, runs `bun run build`, and starts the server with `node build`. The explicit start command keeps Railpack from treating the app as a static Vite site, because the server is needed for language detection.

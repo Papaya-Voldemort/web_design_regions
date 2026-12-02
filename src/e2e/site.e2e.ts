@@ -31,6 +31,9 @@ test('search and category filter narrow results', async ({ page }) => {
 
 	await page.getByLabel('Search events').fill('zzzz');
 	await expect(page.getByText(/No events match/)).toBeVisible();
+	await page.getByRole('button', { name: 'Show all events' }).click();
+	await expect(page.locator('#events article')).toHaveCount(6);
+	await expect(page.getByLabel('Search events')).toHaveValue('');
 });
 
 test('switches to Spanish and keeps event names verbatim', async ({ page }) => {
